@@ -1,0 +1,36 @@
+name: iOS Build (Simulator check)
+
+on:
+  push:
+    branches: [main, "claude/**"]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-build.yml"
+  pull_request:
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-build.yml"
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    name: Build for iOS Simulator
+    runs-on: macos-14
+    defaults:
+      run:
+        working-directory: ios/PropertyOSShell
+    steps:
+      - uses: actions/checkout@v4
+
+      # Simulator builds need no signing, so this only proves the app
+      # compiles. A real, installable .ipa needs an Apple Developer account
+      # and signing certificate — see ios/README.md.
+      - name: Build PropertyOSShell for iphonesimulator
+        run: |
+          xcodebuild \
+            -project PropertyOSShell.xcodeproj \
+            -scheme PropertyOSShell \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build

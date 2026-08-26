@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.PropertyOS" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:statusBarColor">@color/brand_background</item>
+        <item name="android:windowBackground">@color/brand_background</item>
+        <item name="colorPrimary">@color/brand_primary</item>
+    </style>
+</resources>
